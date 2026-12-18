@@ -1,3 +1,7 @@
+Dec 18, 2026
+  NCI xrefs in RDO: each NCI id goes to its single best matching term; inserted unless the NCI id is already in RDO;
+    obsolete CELLOSAURUS NCI xrefs are deleted (5% limit); changes logged to logs/nci_xrefs.log
+
 Oct 20, 2026
   migrated to postgres; updated dependencies
 

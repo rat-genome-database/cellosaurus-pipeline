@@ -30,6 +30,7 @@ public class Main {
     private String oboFile;
     private Parser parser;
     private boolean dryRun;
+    private String nciXrefsDeleteThreshold;
 
     Logger log = LogManager.getLogger("status");
 
@@ -107,7 +108,7 @@ public class Main {
         qcAndLoadAssociations(incomingRecords, inRgdMap);
         qcAndLoadXdbIds(incomingRecords);
 
-        NciCollection.getInstance().qc(dao, counters);
+        NciCollection.getInstance().qc(dao, counters, getNciXrefsDeleteThreshold());
 
         log.info(counters.dumpAlphabetically());
     }
@@ -394,6 +395,14 @@ public class Main {
 
     public Parser getParser() {
         return parser;
+    }
+
+    public void setNciXrefsDeleteThreshold(String nciXrefsDeleteThreshold) {
+        this.nciXrefsDeleteThreshold = nciXrefsDeleteThreshold;
+    }
+
+    public String getNciXrefsDeleteThreshold() {
+        return nciXrefsDeleteThreshold;
     }
 }
 
