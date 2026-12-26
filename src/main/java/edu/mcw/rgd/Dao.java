@@ -242,12 +242,27 @@ public class Dao {
         return odao.getActiveSynonymsByType(ontologyId, synonymType);
     }
 
-    public int insertTermSynonym(TermSynonym synonym) throws Exception {
+    /**
+     * get NCI xrefs ('NCI:%' synonyms) of active RDO terms, from all sources
+     */
+    public List<TermSynonym> getRdoNciXrefs() throws Exception {
+        return odao.getActiveSynonymsByNamePattern("RDO", "NCI:%");
+    }
+
+    public int insertTermSynonym(TermSynonym synonym, String info) throws Exception {
+        LogManager.getLogger("nci_xrefs").debug(tag() + "INSERTED " + synonym.getName() + " " + synonym.getTermAcc() + " " + info);
         if( dryRun ) {
-            LogManager.getLogger("warnings").debug(tag() + "insertTermSynonym " + synonym.getTermAcc() + " " + synonym.getName());
             return 0;
         }
         return odao.insertTermSynonym(synonym);
+    }
+
+    public int deleteTermSynonym(TermSynonym synonym, String reason) throws Exception {
+        LogManager.getLogger("nci_xrefs").debug(tag() + "DELETED " + synonym.getName() + " " + synonym.getTermAcc() + " " + reason);
+        if( dryRun ) {
+            return 0;
+        }
+        return odao.dropTermSynonym(synonym.getKey());
     }
 
     /// ANNOTATIONS

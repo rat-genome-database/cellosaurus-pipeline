@@ -18,7 +18,21 @@ Downloads the Cellosaurus OBO file and syncs cell line records with RGD.
    HGNC / UniProtKB / MGI / VGNC / RGD references in the OBO) and cell-line-to-cell-line
    parent-child relationships
 5. **Sync XDB IDs** — loads/updates/deletes external database cross-references
-6. **NCI collection QC** — maintains NCI Thesaurus collection mappings
+6. **NCI xrefs in RDO** — NCIt ids from Cellosaurus are assigned to RDO terms:
+   - an RDO term may have multiple NCI xrefs, from different sources
+   - every NCIt id goes to its single best matching RDO term, by NCIt term name (term names first,
+     then exact synonyms; a species prefix like 'Mouse ' is ignored); NCIt ids matching no term,
+     or several terms equally, are skipped (ambiguous ones are logged)
+   - a new NCI xref is inserted with source CELLOSAURUS, unless its NCIt id is already in RDO, from any source
+   - CELLOSAURUS NCI xrefs with the same NCIt id and term as incoming data are kept; the others are obsolete
+     and deleted when there is evidence they are wrong: the NCIt id is no longer in Cellosaurus, is in RDO
+     from another source, now matches another term best, or now matches several terms equally
+   - CELLOSAURUS NCI xrefs whose NCIt term name matches no RDO term (f.e. after a term rename) are kept
+   - deletes are skipped when their count exceeds `nciXrefsDeleteThreshold` (AppConfigure.xml, default 5%)
+   - an NCIt id whose best matching term changed moves to the new term in one run
+   - all inserts, deletes and ambiguous matches are logged in `logs/nci_xrefs.log`
+
+`dryRun` in AppConfigure.xml runs everything without changing the database; detail logs are prefixed with `[DRY RUN]`.
 
 ### Disease Annotator (`--annotator`)
 

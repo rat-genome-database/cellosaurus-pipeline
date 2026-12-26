@@ -2,9 +2,10 @@
 
 <beans>
     <bean id="main" class="edu.mcw.rgd.Main">
-        <property name="version" value="cellosaurus-pipeline -- build Sep 4, 2026" />
+        <property name="version" value="cellosaurus-pipeline -- build Dec 18, 2026" />
         <property name="sourcePipeline" value="CELLOSAURUS" />
         <property name="dryRun" value="false"/><!-- when true, no DB rows are inserted, updated, withdrawn, or deleted; detail logs are prefixed with [DRY RUN] -->
+        <property name="nciXrefsDeleteThreshold" value="5%"/><!-- max percentage of CELLOSAURUS NCI xrefs in RDO that can be deleted as obsolete in one run -->
 
         <property name="oboFile" value="https://ftp.expasy.org/databases/cellosaurus/cellosaurus.obo"/>
         <property name="parser" ref="parser"/>
